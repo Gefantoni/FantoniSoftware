@@ -1,0 +1,21 @@
+name: Consulta diária ao banco
+
+# Chama /api/ping uma vez por dia para o Supabase (plano grátis) não pausar.
+# Se falhar, o GitHub marca a execução em vermelho e avisa por e-mail.
+on:
+  schedule:
+    - cron: '17 12 * * *' # 09:17 no horário de Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ping-banco.yml']
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar o banco
+        run: curl --fail --silent --show-error --max-time 30 --retry 5 --retry-delay 30 --retry-all-errors https://fantonisoftware.com.br/api/ping
