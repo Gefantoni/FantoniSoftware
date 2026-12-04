@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Consent Mode v2 — precisa vir antes do GTM -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var salvo = null;
+      try { salvo = localStorage.getItem('fs_consent'); } catch (e) {}
+      if (salvo === 'granted') {
+        gtag('consent', 'default', { ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted' });
+        window.__fsConsent = 'granted';
+      } else {
+        gtag('consent', 'default', { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update: 500 });
+        window.__fsConsent = salvo === 'denied' ? 'denied' : 'pendente';
+      }
+    })();
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WFD67JCD');</script>
+
+  <title>Suporte do Link e do PDV+: tire sua dúvida | Fantoni Software</title>
+  <meta name="description" content="Busque a sua dúvida sobre o Link e o PDV+: caixa, vendas, Pix, mesas e comandas, estoque, impressora e nota fiscal. Se não resolver, fale com o suporte no WhatsApp." />
+  <link rel="canonical" href="https://fantonisoftware.com.br/suporte" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/fantoni-perfil.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/fantoni-favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/fantoni-favicon-180.png" />
+  <meta name="theme-color" content="#2A1B5E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/ajuda.css?v=1" />
+  <style>
+    .sp-busca { max-width: 720px; margin: 32px auto 0; position: relative; }
+    .sp-busca svg { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; color: var(--apoio); pointer-events: none; }
+    .sp-busca input { width: 100%; font: inherit; font-size: 1.15rem; color: #fff; background: var(--elev); border: 2px solid var(--linha); border-radius: 999px; padding: 20px 56px 20px 60px; outline: none; transition: border-color .2s; }
+    .sp-busca input::placeholder { color: var(--apoio); }
+    .sp-busca input:focus { border-color: var(--verde); }
+    .sp-limpar { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.08); color: #fff; font-size: 18px; cursor: pointer; display: none; }
+    .sp-limpar.ver { display: block; }
+    .sp-sugestoes { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .sp-sugestoes span { color: var(--apoio); font-size: 15px; align-self: center; }
+    .sp-sugestoes button { font: inherit; font-size: 15px; font-weight: 600; color: #ece9f6; background: transparent; border: 1.5px solid var(--linha); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+    .sp-sugestoes button:hover { border-color: var(--verde); color: #fff; }
+
+    .sp-area { max-width: 860px; margin: 0 auto 64px; padding: 0 24px; }
+    .sp-status { color: var(--apoio); font-size: 15px; margin-bottom: 16px; min-height: 1.6em; }
+    .sp-titulo { font-size: 1.4rem; margin: 8px 0 16px; }
+
+    .sp-item { background: var(--elev); border: 1px solid var(--linha); border-radius: 18px; margin-bottom: 12px; overflow: hidden; }
+    .sp-item summary { list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 700; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .sp-item summary::-webkit-details-marker { display: none; }
+    .sp-item summary::after { content: '+'; color: var(--verde); font-size: 24px; line-height: 1; flex: none; }
+    .sp-item[open] summary::after { content: '−'; }
+    .sp-item[open] { border-color: rgba(18,201,168,0.5); }
+    .sp-resp { padding: 0 24px 22px; color: var(--suave); }
+    .sp-resp .aj-btn { margin-top: 16px; }
+    .sp-resp-acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .sp-aulas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 8px; }
+    .sp-aula { display: block; text-decoration: none; color: #fff; background: rgba(26,16,64,0.45); border: 1px solid var(--linha); border-radius: 16px; padding: 16px 18px; transition: border-color .2s; }
+    .sp-aula:hover { border-color: var(--verde); }
+    .sp-aula small { display: block; color: var(--verde); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+    .sp-aula span { color: var(--apoio); font-size: 14px; display: block; margin-top: 4px; }
+
+    .sp-vazio { background: var(--elev); border: 1px dashed rgba(255,255,255,0.25); border-radius: 20px; padding: 32px; text-align: center; }
+    .sp-vazio h2 { font-size: 1.4rem; margin-bottom: 8px; }
+    .sp-vazio p { color: var(--suave); margin-bottom: 20px; }
+
+    .sp-temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 40px; }
+    .sp-tema { font: inherit; text-align: left; cursor: pointer; color: #fff; background: rgba(26,16,64,0.45); border: 1px solid var(--linha); border-radius: 16px; padding: 18px; font-weight: 700; transition: border-color .2s; }
+    .sp-tema:hover { border-color: var(--verde); }
+    .sp-tema span { display: block; color: var(--apoio); font-weight: 500; font-size: 14px; margin-top: 2px; }
+    @media (max-width: 760px) {
+      .sp-busca input { font-size: 1rem; padding: 18px 52px 18px 54px; }
+      .sp-busca svg { left: 18px; }
+      .sp-item summary { padding: 18px; }
+      .sp-resp { padding: 0 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WFD67JCD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="aj-nav">
+    <div class="aj-nav-inner">
+      <a href="/" class="aj-logo" aria-label="Fantoni Software, início">
+        <img src="/assets/brand/fantoni-logo-fundo-escuro.svg" alt="Fantoni" width="112" height="28" />
+        <span>ajuda</span>
+      </a>
+      <ul class="aj-links">
+        <li><a href="/treinamento">Treinamento</a></li>
+        <li><a href="/suporte" aria-current="page">Suporte</a></li>
+        <li class="aj-so-desktop"><a href="/downloads">Downloads</a></li>
+      </ul>
+      <a class="aj-btn aj-btn-laranja aj-btn-sm aj-nav-cta" data-whats="Olá! Sou cliente e preciso de ajuda com o sistema." href="#" target="_blank" rel="noopener">Falar com o suporte</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="aj-topo">
+      <span class="aj-eyebrow">Suporte Link e PDV+</span>
+      <h1>Qual é a sua <em>dúvida</em>?</h1>
+      <p>Escreva do seu jeito, com as suas palavras.</p>
+      <form class="sp-busca" role="search" onsubmit="return false">
+        <label for="sp-q" class="sr-only">Buscar dúvida</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="sp-q" type="search" autocomplete="off" placeholder="Ex.: como cancelar uma venda" />
+        <button type="button" class="sp-limpar" id="sp-limpar" aria-label="Limpar busca">×</button>
+      </form>
+      <div class="sp-sugestoes" id="sp-sugestoes">
+        <span>Mais buscados:</span>
+        <button type="button">cancelar venda</button>
+        <button type="button">impressora</button>
+        <button type="button">pix</button>
+        <button type="button">fechar caixa</button>
+      </div>
+    </section>
+
+    <section class="sp-area" aria-live="polite">
+      <p class="sp-status" id="sp-status"></p>
+      <div id="sp-resultado"></div>
+    </section>
+
+    <section class="aj-contato">
+      <div class="aj-contato-card">
+        <div>
+          <h2>Não achou o que procurava?</h2>
+          <p>Fale com o suporte no WhatsApp ou siga o treinamento completo.</p>
+        </div>
+        <div class="aj-contato-acoes">
+          <a class="aj-btn aj-btn-contorno" href="/treinamento">Ver o treinamento</a>
+          <a class="aj-btn aj-btn-laranja" data-whats="Olá! Sou cliente e preciso de ajuda com o sistema." href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aj-rodape">
+    <div class="aj-rodape-inner">
+      <a href="/" aria-label="Fantoni Software, início"><img src="/assets/brand/fantoni-logo-fundo-escuro.svg" alt="Fantoni" width="104" height="26" loading="lazy" /></a>
+      <nav aria-label="Rodapé">
+        <a href="/treinamento">Treinamento</a>
+        <a href="/suporte">Suporte</a>
+        <a href="/downloads">Downloads</a>
+        <a href="/politica-de-privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/ajuda-conteudo.js?v=1"></script>
+  <script src="/assets/js/ajuda-comum.js?v=1"></script>
+  <script src="/assets/js/suporte.js?v=1"></script>
+  <script src="/assets/js/consent.js?v=2" defer></script>
+</body>
+</html>

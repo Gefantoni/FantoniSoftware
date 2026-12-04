@@ -1,0 +1,95 @@
+/* Estilos compartilhados de /treinamento e /suporte (identidade nova, nov/2026). */
+:root {
+  --roxo: #2a1b5e; --noite: #1a1040; --elev: #3a2a78; --elev-2: #45338a;
+  --verde: #12c9a8; --verde-claro: #3fe0c2; --laranja: #ff6a3d; --laranja-hover: #f2582a;
+  --texto: #ffffff; --suave: #d2cce6; --apoio: #b9b0d9; --linha: rgba(255,255,255,0.12);
+  --font-main: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  --font-title: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: 96px; }
+body { font-family: var(--font-main); background: var(--roxo); color: var(--texto); line-height: 1.6; overflow-x: hidden; font-size: 17px; }
+h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+a { color: var(--verde-claro); }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+strong { color: #fff; font-weight: 700; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* MENU */
+.aj-nav { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 0 24px; background: var(--roxo); border-bottom: 1px solid rgba(255,255,255,0.08); }
+.aj-nav-inner { max-width: 1200px; margin: 0 auto; height: 72px; display: flex; align-items: center; gap: 24px; }
+.aj-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.aj-logo img { height: 28px; width: auto; display: block; }
+.aj-logo span { font-family: var(--font-title); font-weight: 600; font-size: 15px; color: var(--apoio); padding-left: 10px; border-left: 1px solid var(--linha); }
+.aj-links { display: flex; gap: 4px; list-style: none; margin-left: auto; }
+.aj-links a { display: block; color: #e4e0ee; text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; transition: background .2s, color .2s; }
+.aj-links a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.aj-links a[aria-current="page"] { background: rgba(18,201,168,0.16); color: var(--verde-claro); }
+
+/* BOTÕES */
+.aj-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background .2s, transform .2s, border-color .2s; }
+.aj-btn svg { width: 18px; height: 18px; flex: none; }
+.aj-btn-laranja { background: var(--laranja); color: var(--roxo); }
+.aj-btn-laranja:hover { background: var(--laranja-hover); transform: translateY(-2px); }
+.aj-btn-verde { background: var(--verde); color: var(--noite); }
+.aj-btn-verde:hover { background: var(--verde-claro); transform: translateY(-2px); }
+.aj-btn-contorno { background: transparent; color: #fff; border-color: var(--linha); }
+.aj-btn-contorno:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.06); }
+.aj-btn-sm { padding: 10px 18px; font-size: 15px; }
+
+/* TOPO */
+.aj-topo { padding: 128px 24px 48px; text-align: center; }
+.aj-eyebrow { display: inline-block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--verde); letter-spacing: 3px; margin-bottom: 14px; }
+.aj-topo h1 { font-size: clamp(32px, 4.6vw, 52px); margin-bottom: 16px; }
+.aj-topo h1 em { font-style: normal; color: var(--verde); }
+.aj-topo p { font-size: 1.15rem; color: var(--suave); max-width: 640px; margin: 0 auto; }
+
+/* AVISOS (dica, atenção, info, ok) */
+.aj-aviso { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; margin-top: 12px; font-size: 16px; color: #ece9f6; border: 1px solid; }
+.aj-aviso-ico { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+.aj-aviso-dica { background: rgba(18,201,168,0.10); border-color: rgba(18,201,168,0.35); }
+.aj-aviso-dica .aj-aviso-ico { background: var(--verde); color: var(--noite); }
+.aj-aviso-atencao { background: rgba(255,106,61,0.10); border-color: rgba(255,106,61,0.45); }
+.aj-aviso-atencao .aj-aviso-ico { background: var(--laranja); color: var(--noite); }
+.aj-aviso-info { background: rgba(255,255,255,0.05); border-color: var(--linha); }
+.aj-aviso-info .aj-aviso-ico { background: var(--apoio); color: var(--noite); }
+.aj-aviso-ok { background: rgba(63,224,194,0.08); border-color: rgba(63,224,194,0.35); }
+.aj-aviso-ok .aj-aviso-ico { background: var(--verde-claro); color: var(--noite); }
+
+/* VÍDEO (carrega o YouTube só no clique) */
+.aj-video { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: var(--noite); margin-bottom: 8px; }
+.aj-video button { position: absolute; inset: 0; width: 100%; border: 0; cursor: pointer; background: #000 center / cover no-repeat; display: flex; align-items: center; justify-content: center; }
+.aj-video button::after { content: ''; position: absolute; inset: 0; background: rgba(26,16,64,0.35); transition: background .2s; }
+.aj-video button:hover::after { background: rgba(26,16,64,0.15); }
+.aj-video .aj-play { position: relative; z-index: 1; width: 76px; height: 76px; border-radius: 50%; background: var(--laranja); display: flex; align-items: center; justify-content: center; }
+.aj-video .aj-play svg { width: 30px; height: 30px; margin-left: 4px; color: var(--roxo); }
+.aj-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* BLOCO DE CONTATO */
+.aj-contato { max-width: 1200px; margin: 0 auto 72px; padding: 0 24px; }
+.aj-contato-card { background: var(--verde); color: var(--noite); border-radius: 24px; padding: 32px 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.aj-contato-card h2 { font-size: clamp(22px, 2.6vw, 30px); margin-bottom: 6px; }
+.aj-contato-card p { color: #0b3b33; font-weight: 500; }
+.aj-contato-card .aj-btn-contorno { color: var(--noite); border-color: rgba(26,16,64,0.35); }
+.aj-contato-card .aj-btn-contorno:hover { background: rgba(26,16,64,0.08); border-color: var(--noite); }
+.aj-contato-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* RODAPÉ */
+.aj-rodape { padding: 36px 24px; background: var(--noite); color: var(--apoio); font-size: 15px; }
+.aj-rodape-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.aj-rodape img { height: 26px; width: auto; display: block; }
+.aj-rodape nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.aj-rodape a { color: var(--apoio); text-decoration: none; }
+.aj-rodape a:hover { color: #fff; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .aj-nav { padding: 0 16px; }
+  .aj-nav-inner { gap: 12px; }
+  .aj-logo span { display: none; }
+  .aj-links a { padding: 8px 10px; font-size: 14px; }
+  .aj-links .aj-so-desktop, .aj-nav-cta { display: none; }
+  .aj-topo { padding: 112px 20px 36px; }
+  .aj-contato-card { padding: 28px 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

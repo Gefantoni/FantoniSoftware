@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Consent Mode v2 — precisa vir antes do GTM -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var salvo = null;
+      try { salvo = localStorage.getItem('fs_consent'); } catch (e) {}
+      if (salvo === 'granted') {
+        gtag('consent', 'default', { ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted' });
+        window.__fsConsent = 'granted';
+      } else {
+        gtag('consent', 'default', { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update: 500 });
+        window.__fsConsent = salvo === 'denied' ? 'denied' : 'pendente';
+      }
+    })();
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WFD67JCD');</script>
+
+  <title>Treinamento do Link e do PDV+ passo a passo | Fantoni Software</title>
+  <meta name="description" content="Aprenda a usar o Link e o PDV+ passo a passo: ativar a conta, cadastrar produtos, abrir o caixa, vender no Pix, mesas e comandas, estoque e impressora." />
+  <link rel="canonical" href="https://fantonisoftware.com.br/treinamento" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/fantoni-perfil.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/fantoni-favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/fantoni-favicon-180.png" />
+  <meta name="theme-color" content="#2A1B5E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/ajuda.css?v=1" />
+  <style>
+    .tr-wrap { max-width: 1200px; margin: 0 auto 72px; padding: 0 24px; display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: start; }
+
+    /* Progresso */
+    .tr-progresso { max-width: 420px; margin: 28px auto 0; }
+    .tr-progresso-txt { display: flex; justify-content: space-between; font-size: 15px; color: var(--suave); margin-bottom: 8px; font-weight: 600; }
+    .tr-barra { height: 10px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
+    .tr-barra span { display: block; height: 100%; width: 0; background: var(--verde); border-radius: 999px; transition: width .4s ease; }
+
+    /* Lista de aulas */
+    .tr-lista { position: sticky; top: 96px; background: var(--elev); border: 1px solid var(--linha); border-radius: 22px; padding: 8px; max-height: calc(100vh - 120px); overflow-y: auto; }
+    .tr-lista summary { list-style: none; display: none; }
+    .tr-lista summary::-webkit-details-marker { display: none; }
+    .tr-mod { padding: 14px 14px 6px; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--apoio); }
+    .tr-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: #ece9f6; text-decoration: none; font-weight: 600; font-size: 15px; line-height: 1.3; }
+    .tr-item:hover { background: rgba(255,255,255,0.06); }
+    .tr-item[aria-current="true"] { background: rgba(18,201,168,0.16); color: #fff; }
+    .tr-check { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--apoio); }
+    .tr-item.feita .tr-check { background: var(--verde); border-color: var(--verde); color: var(--noite); }
+    .tr-item[aria-current="true"] .tr-check { border-color: var(--verde); }
+
+    /* Aula */
+    .tr-aula { background: var(--elev); border: 1px solid var(--linha); border-radius: 28px; padding: 40px 44px; min-height: 420px; }
+    .tr-aula-mod { color: var(--verde); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; }
+    .tr-aula h2 { font-size: clamp(26px, 3vw, 36px); margin: 8px 0 10px; }
+    .tr-aula-resumo { color: var(--suave); font-size: 1.08rem; }
+    .tr-meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 28px; }
+    .tr-tag { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--suave); }
+    .tr-tag-ok { background: var(--verde); color: var(--noite); }
+    .tr-bloco { margin-top: 28px; }
+    .tr-bloco h3 { font-size: 1.25rem; margin-bottom: 14px; }
+    .tr-passos { list-style: none; counter-reset: passo; display: flex; flex-direction: column; gap: 10px; }
+    .tr-passos li { counter-increment: passo; display: flex; gap: 14px; align-items: flex-start; background: rgba(26,16,64,0.35); border-radius: 14px; padding: 14px 16px; color: #ece9f6; }
+    .tr-passos li::before { content: counter(passo); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--roxo); border: 2px solid var(--verde); color: var(--verde-claro); font-family: var(--font-title); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .tr-avisos { margin-top: 24px; }
+    .tr-acoes { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--linha); }
+    .tr-duvida { margin-top: 20px; font-size: 15px; color: var(--apoio); }
+    .tr-fim { text-align: center; padding: 24px 0; }
+    .tr-fim h2 { margin-bottom: 12px; }
+    .tr-fim p { color: var(--suave); max-width: 520px; margin: 0 auto 28px; }
+    .tr-fim .tr-acoes-fim { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .tr-wrap { grid-template-columns: 1fr; gap: 20px; }
+      .tr-lista { position: static; max-height: none; padding: 0; }
+      .tr-lista summary { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; font-weight: 700; cursor: pointer; }
+      .tr-lista summary::after { content: '+'; color: var(--verde); font-size: 22px; line-height: 1; }
+      .tr-lista[open] summary::after { content: '−'; }
+      .tr-lista-corpo { padding: 0 8px 8px; }
+      .tr-aula { padding: 28px 22px; border-radius: 22px; }
+      .tr-acoes .aj-btn { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WFD67JCD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <header class="aj-nav">
+    <div class="aj-nav-inner">
+      <a href="/" class="aj-logo" aria-label="Fantoni Software, início">
+        <img src="/assets/brand/fantoni-logo-fundo-escuro.svg" alt="Fantoni" width="112" height="28" />
+        <span>ajuda</span>
+      </a>
+      <ul class="aj-links">
+        <li><a href="/treinamento" aria-current="page">Treinamento</a></li>
+        <li><a href="/suporte">Suporte</a></li>
+        <li class="aj-so-desktop"><a href="/downloads">Downloads</a></li>
+      </ul>
+      <a class="aj-btn aj-btn-laranja aj-btn-sm aj-nav-cta" data-whats="Olá! Sou cliente e preciso de ajuda com o sistema." href="#" target="_blank" rel="noopener">Falar com o suporte</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="aj-topo">
+      <span class="aj-eyebrow">Treinamento Link e PDV+</span>
+      <h1>Aprenda o sistema <em>passo a passo</em></h1>
+      <p>Aulas curtas, na ordem certa, para você vender no primeiro dia. Siga a trilha ou pule direto para o que precisa.</p>
+      <div class="tr-progresso" aria-live="polite">
+        <div class="tr-progresso-txt"><span>Seu progresso</span><span id="tr-progresso-num">0 de 0 aulas</span></div>
+        <div class="tr-barra"><span id="tr-barra"></span></div>
+      </div>
+    </section>
+
+    <div class="tr-wrap">
+      <details class="tr-lista" id="tr-lista" open>
+        <summary>Todas as aulas</summary>
+        <nav class="tr-lista-corpo" id="tr-lista-corpo" aria-label="Aulas do treinamento"></nav>
+      </details>
+
+      <article class="tr-aula" id="tr-aula" tabindex="-1" aria-live="polite">
+        <noscript><p>Para ver as aulas, ative o JavaScript do navegador ou fale com o suporte no WhatsApp.</p></noscript>
+      </article>
+    </div>
+
+    <section class="aj-contato">
+      <div class="aj-contato-card">
+        <div>
+          <h2>Ficou com alguma dúvida?</h2>
+          <p>Busque no suporte ou fale com a nossa equipe no WhatsApp.</p>
+        </div>
+        <div class="aj-contato-acoes">
+          <a class="aj-btn aj-btn-contorno" href="/suporte">Buscar no suporte</a>
+          <a class="aj-btn aj-btn-laranja" data-whats="Olá! Sou cliente e estou com uma dúvida no treinamento." href="#" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="aj-rodape">
+    <div class="aj-rodape-inner">
+      <a href="/" aria-label="Fantoni Software, início"><img src="/assets/brand/fantoni-logo-fundo-escuro.svg" alt="Fantoni" width="104" height="26" loading="lazy" /></a>
+      <nav aria-label="Rodapé">
+        <a href="/treinamento">Treinamento</a>
+        <a href="/suporte">Suporte</a>
+        <a href="/downloads">Downloads</a>
+        <a href="/politica-de-privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/js/ajuda-conteudo.js?v=1"></script>
+  <script src="/assets/js/ajuda-comum.js?v=1"></script>
+  <script src="/assets/js/treinamento.js?v=1"></script>
+  <script src="/assets/js/consent.js?v=2" defer></script>
+</body>
+</html>
