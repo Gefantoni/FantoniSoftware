@@ -5,3 +5,6 @@ dist/
 
 .vercel
 conversoes-*.csv
+
+# prints originais do PDV+ (o site usa os .webp)
+assets/treinamento/pdvmais/originais/

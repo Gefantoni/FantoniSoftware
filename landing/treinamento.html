@@ -73,6 +73,10 @@
     .tr-passos { list-style: none; counter-reset: passo; display: flex; flex-direction: column; gap: 10px; }
     .tr-passos li { counter-increment: passo; display: flex; gap: 14px; align-items: flex-start; background: rgba(26,16,64,0.35); border-radius: 14px; padding: 14px 16px; color: #ece9f6; }
     .tr-passos li::before { content: counter(passo); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--roxo); border: 2px solid var(--verde); color: var(--verde-claro); font-family: var(--font-title); font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+    .tr-print { margin: 16px 0 0; }
+    .tr-print a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid rgba(18,201,168,0.35); background: #f0f1f5; }
+    .tr-print img { display: block; width: 100%; height: auto; }
+    .tr-print figcaption { margin-top: 8px; font-size: 13px; color: #b9b3d1; }
     .tr-avisos { margin-top: 24px; }
     .tr-acoes { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--linha); }
     .tr-duvida { margin-top: 20px; font-size: 15px; color: var(--apoio); }

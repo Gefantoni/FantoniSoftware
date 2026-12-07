@@ -5,10 +5,11 @@
  * - Texto entre **asteriscos duplos** vira negrito.
  * - "aula" numa dúvida é o id da aula que ensina aquilo (vira o botão "Ver o passo a passo").
  * - "termos" são palavras que o cliente pode digitar na busca e que não aparecem no texto.
+ * - "imagem" num bloco é o print da tela (pasta assets/treinamento/pdvmais, sem a extensão).
  *
  * Origem: trilha do painel antigo (central-negocio-old/frontend/painel/videoaulas.html),
- * escrita para o PDV+. Link e PDV+ são a mesma plataforma; conferir os nomes dos botões
- * no Link antes de divulgar.
+ * escrita para o PDV+. Textos e prints conferidos no PDV+ 20.5.2 (conta de demonstração,
+ * dez/2026). Link e PDV+ são a mesma plataforma; conferir os nomes dos botões no Link.
  */
 window.FS_AJUDA = {
   whatsapp: '5551996034862',
@@ -48,15 +49,17 @@ window.FS_AJUDA = {
         {
           titulo: 'Ligando a nuvem (para usar em mais de um aparelho)',
           passos: [
-            'Vá em **Configurações**.',
-            'Clique em **Sincronização** e ative o banco de dados em nuvem.',
-            'Pronto: todos os seus aparelhos passam a usar os mesmos dados.'
-          ]
+            'Na tela inicial, clique em **Config**.',
+            'Entre em **Sincronização** e ligue **Habilitar**.',
+            'Em **Ambiente do servidor**, deixe **Nuvem** e salve no **✓**, no canto de cima.',
+            'Quando aparecer **Sincronizado**, todos os seus aparelhos passam a usar os mesmos dados.'
+          ],
+          imagem: { src: '59-config-sincronizacao', alt: 'Tela de Sincronização do PDV+ com a nuvem ligada' }
         }
       ],
       avisos: [
         { tipo: 'dica', texto: 'Seu acesso já foi liberado pela nossa equipe. Basta usar o código que chegou no e-mail.' },
-        { tipo: 'info', texto: 'Dá para fazer as configurações iniciais depois, em **Configurações**, no menu principal.' },
+        { tipo: 'info', texto: 'Dá para fazer as configurações iniciais depois, em **Config**, na tela inicial.' },
         { tipo: 'ok', texto: 'Com a nuvem ligada, as vendas do caixa aparecem no painel online na hora.' }
       ]
     },
@@ -76,25 +79,35 @@ window.FS_AJUDA = {
       id: 'cadastrar-produto',
       modulo: 'comeco',
       titulo: 'Cadastrar o primeiro produto',
-      resumo: 'Nome, grupo, preço, dados fiscais e foto.',
+      resumo: 'Descrição, grupo, preços, estoque e foto.',
       minutos: 4,
       blocos: [
         {
           titulo: 'Novo produto',
           passos: [
-            'No menu principal, clique em **Produtos** (no canto de baixo, à direita).',
-            'Clique no botão **+** para começar o cadastro.',
-            '**Código de barras:** se o produto tiver, passe o leitor que o campo é preenchido.',
-            '**Identificação:** nome, grupo e subgrupo do produto.',
-            '**Unidade:** unidade, quilo, litro ou metro.',
-            '**Preços:** preço de custo e preço de venda.',
-            '**Fiscal:** dados fiscais do produto (NCM, CEST e os outros pedidos).',
-            '**Imagens:** coloque uma foto para achar o produto mais rápido no caixa.'
-          ]
+            'Na tela inicial, clique em **Produtos**.',
+            'Clique no botão **+**, no canto de baixo, para começar o cadastro.',
+            '**Foto:** clique no **+** embaixo da câmera para colocar a imagem do produto.',
+            '**Descrição:** o nome do produto. Se quiser, preencha também a **Descrição detalhada**.',
+            '**Unidade**, **Grupo** e **Subgrupo:** os três são obrigatórios.',
+            '**Estoque** e **Estoque mínimo:** a quantidade que você tem e o mínimo para o aviso.',
+            '**Preços:** preço de custo, outros custos, margem e preço de venda. Preencha a margem e o preço de venda é calculado.',
+            'Salve no **✓**, no canto de cima.'
+          ],
+          imagem: { src: '12-produto-novo-topo', alt: 'Tela de cadastro de produto do PDV+' }
+        },
+        {
+          titulo: 'Mais opções do produto',
+          passos: [
+            'Mais abaixo ficam as opções que abrem e fecham: **Multissabor**, **Complementos do subgrupo**, **Plataformas de venda**, **Códigos de barras**, **Ponto de impressão** e **Produção**.',
+            'Em **Códigos de barras**, cadastre o código para vender passando o leitor.'
+          ],
+          imagem: { src: '13-produto-novo-precos', alt: 'Preços e opções extras no cadastro de produto do PDV+' }
         }
       ],
       avisos: [
-        { tipo: 'dica', texto: 'Dá para **duplicar** um produto. Duplique o "Pastel de Carne" para criar o "Pastel de Frango": dados fiscais, preço e foto vêm junto.' },
+        { tipo: 'dica', texto: 'Dá para **duplicar** um produto pelo ícone de copiar, no canto de cima. Duplique o "Pastel de Carne" para criar o "Pastel de Frango": preço, grupo e foto vêm junto.' },
+        { tipo: 'info', texto: 'Produto com código de barras pode usar o **cadastro automático**: o sistema busca os dados pela internet.' },
         { tipo: 'dica', texto: 'Produto com foto é achado mais rápido na hora de vender.' }
       ]
     },
@@ -117,10 +130,12 @@ window.FS_AJUDA = {
         {
           titulo: 'Fechar o caixa',
           passos: [
-            'Dentro do Caixa, clique no ícone de **Menu**.',
-            'Escolha **Totais em caixa**.',
+            'Dentro do Caixa, clique no **Menu** (as três linhas, no canto de cima).',
+            'Em **Outras operações**, escolha **Totais em caixa**.',
+            'Confira os valores de cada forma de pagamento.',
             'Clique em **Fechar caixa**, depois **Confirmar** e **OK**.'
-          ]
+          ],
+          imagem: { src: '47-caixa-totais', alt: 'Totais em caixa do PDV+ com o botão Fechar caixa' }
         }
       ],
       avisos: [
@@ -141,25 +156,37 @@ window.FS_AJUDA = {
             'Abra o **Caixa**.',
             'Busque o produto pelo nome ou passe o código de barras no leitor.',
             'Clique no produto para adicionar. Clique de novo para aumentar a quantidade.',
-            'Clique em **Pagamento** (ou aperte **F9**).',
-            'Escolha a forma: **Dinheiro**, **Cartão** ou **Pix**.',
-            'Clique em **Finalizar negociação** (ou aperte **Enter**).'
-          ]
+            'Clique em **F9 - Pagamento** (ou aperte **F9**).',
+            'Escolha a forma: **Dinheiro** (tecla D), **Cartão** (C), **Crediário** (N) ou **Pix** (P).',
+            'Clique em **Finalizar** (ou aperte **Enter** ou **F9**).'
+          ],
+          imagem: { src: '42-caixa-pagamento', alt: 'Tela de pagamento do PDV+ com as formas de pagamento' }
+        },
+        {
+          titulo: 'Mudar um item da venda',
+          passos: [
+            'No resumo da venda, à direita, clique no item.',
+            'Escolha **Desconto**, **Quantidade**, **Complementos**, **Observação** ou **Deletar item**.',
+            'Para dar desconto na venda inteira, aperte **F6** na tela de pagamento.'
+          ],
+          imagem: { src: '45-caixa-opcoes-item', alt: 'Opções de um item da venda no Caixa do PDV+' }
         },
         {
           titulo: 'Pagamento no Pix',
           passos: [
             'Escolha **Pix** como forma de pagamento.',
-            'O sistema gera o QR Code sozinho.',
-            'O cliente lê o código e paga. Confirme e finalize.'
+            'O sistema mostra o QR Code da sua chave Pix.',
+            'O cliente lê o código e paga. Confira o recebimento no app do seu banco e finalize.'
           ]
         },
         {
           titulo: 'Excluir uma venda',
           passos: [
-            'No Caixa, clique em **Menu** e depois em **Buscar negociações**.',
-            'Escolha a venda e clique em **Excluir**, depois **Confirmar**.'
-          ]
+            'No Caixa, clique no **Menu** e depois em **Buscar negociações**.',
+            'Escolha a venda e clique em **Excluir**, depois **Confirmar**.',
+            'Para desistir da venda que ainda está aberta, use **Menu** e **Cancelar operação**.'
+          ],
+          imagem: { src: '43-caixa-menu-1', alt: 'Menu do Caixa do PDV+ com Buscar negociações' }
         }
       ],
       avisos: [
@@ -177,19 +204,30 @@ window.FS_AJUDA = {
         {
           titulo: 'Como ligar',
           passos: [
-            'Na tela inicial, clique em **Configurações** (ícone de engrenagem).',
-            'Entre em **Mesas e comandas** e clique em **Habilitar mesas e comandas**.',
-            'Escolha o tipo: **Mesas** ou **Comandas**.',
-            'Clique em **Configurar mesas**, depois no **+**, e informe o número inicial e o final.',
-            'Clique em **Adicionar** e depois em **Salvar**.'
-          ]
+            'Na tela inicial, clique em **Config** (ícone de engrenagem).',
+            'Entre em **Mesas e comandas** e ligue **Habilitar**.',
+            'Em **Tipo de atendimento**, escolha **Mesas** ou **Comandas**.',
+            'Clique em **Configurar mesas** (ou **Configurar comandas**) e depois no **+**.',
+            'Informe o número **Inicial** e o **Final** e clique em **Adicionar**.',
+            'Salve no **✓**, no canto de cima.'
+          ],
+          imagem: { src: '30-config-mesas-comandas', alt: 'Configuração de Mesas e comandas do PDV+' }
         },
         {
           titulo: 'Taxa de serviço (opcional)',
           passos: [
             'Em **Mesas e comandas**, clique em **Configurar taxas de serviço** e no **+**.',
-            'Dê um nome e escolha se é porcentagem ou valor fixo.',
-            'Marque se é obrigatória ou opcional e clique em **Salvar**.'
+            'Dê um nome e escolha o tipo: **Percentual** (por exemplo, 10%) ou **Valor monetário**.',
+            'Informe o valor. Se marcar **Taxa obrigatória**, só um administrador consegue tirar a taxa da conta.',
+            'Salve no **✓**.'
+          ],
+          imagem: { src: '31-config-taxa-servico', alt: 'Cadastro de taxa de serviço do PDV+' }
+        },
+        {
+          titulo: 'Outras opções',
+          passos: [
+            '**Limitar consumo por atendimento:** passou do limite, precisa da autorização de um administrador.',
+            '**Solicitar localização da comanda:** obriga a ligar a comanda a uma mesa ao salvar.'
           ]
         }
       ],
@@ -225,9 +263,11 @@ window.FS_AJUDA = {
         {
           titulo: 'Comandas',
           passos: [
+            'Na tela inicial, clique em **Comandas**.',
             'As comandas não ficam todas na tela, como as mesas.',
-            'Busque pelo número da comanda no campo **Identificador**.'
-          ]
+            'Digite o número da comanda no campo **Identificador** e aperte **Enter**.'
+          ],
+          imagem: { src: '33-comandas', alt: 'Tela de Comandas do PDV+ com o campo Identificador' }
         }
       ],
       avisos: [
@@ -245,23 +285,25 @@ window.FS_AJUDA = {
           titulo: 'Criar complementos',
           passos: [
             'Entre em **Produtos** e clique no **+**.',
-            'Preencha os dados e abra **Complementos do subgrupo**.',
+            'Preencha os dados e escolha o **Subgrupo**. Depois abra **Complementos do subgrupo**.',
             'Clique em **Adicionar complemento** e dê um nome.',
             'Clique em **Adicionar item** para cada opção (por exemplo, "Bacon" ou "Queijo extra").',
             'Informe o nome, o preço e o mínimo e o máximo de escolhas.',
-            'Salve o produto no ícone de confirmar, no canto de cima.'
+            'Salve o produto no **✓**, no canto de cima.'
           ]
         },
         {
           titulo: 'Usar no caixa',
           passos: [
             'Adicione o produto no Caixa.',
-            'No resumo da venda, clique no item e em **Alterar complementos**.',
+            'No resumo da venda, clique no item e em **Complementos**.',
             'Escolha os complementos e confirme.'
-          ]
+          ],
+          imagem: { src: '45-caixa-opcoes-item', alt: 'Opção Complementos de um item no Caixa do PDV+' }
         }
       ],
       avisos: [
+        { tipo: 'info', texto: 'Os complementos são do **subgrupo**: todos os produtos do mesmo subgrupo usam os mesmos complementos.' },
         { tipo: 'dica', texto: 'Se o complemento tiver **mínimo obrigatório**, o sistema pede a escolha na hora de adicionar o produto.' }
       ]
     },
@@ -276,12 +318,13 @@ window.FS_AJUDA = {
           titulo: 'Como cadastrar',
           passos: [
             'Entre em **Produtos**, clique no **+** e dê um nome (por exemplo, "Pizza Grande").',
-            'Abra a aba **Multissabor** e clique em **Habilitar**.',
-            'Se quiser, defina o **limite de sabores** (por exemplo, 2).',
+            'Abra a opção **Multissabor** e ligue **Habilitar**.',
+            'Se quiser, marque **Limitar quantidade de sabores** (por exemplo, 2).',
             'Escolha como calcular o preço: **Proporcional** ou **Maior preço**.',
             'Clique em **Adicionar sabor** e marque os produtos que podem ser sabores.',
-            'Salve.'
-          ]
+            'Salve no **✓**, no canto de cima.'
+          ],
+          imagem: { src: '14-produto-multissabor', alt: 'Opção Multissabor no cadastro de produto do PDV+' }
         }
       ],
       avisos: [
@@ -299,28 +342,35 @@ window.FS_AJUDA = {
         {
           titulo: 'Balanço de estoque',
           passos: [
-            'Entre em **Produtos** e clique em **Balanço de estoque**.',
-            'Veja a quantidade de cada produto.',
-            'Ajuste conforme a sua contagem e salve.'
-          ]
+            'Na tela inicial, clique em **Estoque** e depois em **Balanço de estoque**.',
+            'Clique no **+** para começar um balanço novo.',
+            'Busque o produto pela descrição ou pelo código de barras e informe a **quantidade** contada.',
+            'Clique em **Adicionar**. Repita para cada produto.',
+            'No fim, clique em **Continuar** para gravar o balanço.'
+          ],
+          imagem: { src: '22-estoque-balanco-novo', alt: 'Balanço de estoque novo no PDV+' }
         },
         {
           titulo: 'Entrada de mercadoria',
           passos: [
-            'Entre em **Produtos** e clique em **Entrada manual**.',
-            'Escolha o produto, informe a quantidade que chegou e confirme.'
-          ]
+            'Na tela inicial, clique em **Estoque** e depois em **Entrada manual**.',
+            'Se quiser, escolha o **Fornecedor** em **Selecionar**.',
+            'Busque o produto e informe o **preço de custo** e a **quantidade** que chegou. Clique em **Adicionar**.',
+            'Com todos os produtos na lista, clique em **Gerência de custos** para terminar.'
+          ],
+          imagem: { src: '23-estoque-entrada-nova', alt: 'Entrada manual de mercadoria no PDV+' }
         },
         {
           titulo: 'Mostrar o estoque no Caixa',
           passos: [
-            'No menu do Caixa, entre em **Customizar PDV**.',
+            'No Caixa, abra o **Menu** e, em **Opções**, entre em **Customização PDV**.',
             'Ligue **Exibir quantidade de estoque** e, se quiser, **Exibir apenas produtos com estoque**.'
           ]
         }
       ],
       avisos: [
-        { tipo: 'dica', texto: 'O estoque baixa sozinho a cada venda finalizada.' }
+        { tipo: 'dica', texto: 'O estoque baixa sozinho a cada venda finalizada.' },
+        { tipo: 'info', texto: 'Em **Estoque** também ficam as **Notas fiscais** de compra e a **Devolução para fornecedor**.' }
       ]
     },
     {
@@ -331,25 +381,28 @@ window.FS_AJUDA = {
       minutos: 3,
       blocos: [
         {
-          titulo: 'Tipos de acesso',
+          titulo: 'Funções',
           passos: [
-            '**Administrador:** acesso a tudo.',
-            '**Caixa:** Caixa, Clientes, Delivery e Mesas e comandas.',
-            '**Atendente:** só Clientes e Mesas e comandas.'
+            '**Administrador:** acesso a todo o sistema.',
+            '**Supervisor:** só autoriza ações de administrador. Não entra no sistema.',
+            '**Gerente:** cadastros, movimentações e relatórios. Não mexe nas configurações.',
+            '**Caixa:** Caixa, Delivery, Autoatendimento e Mesas e comandas.',
+            '**Atendente:** Autoatendimento e Mesas e comandas.'
           ]
         },
         {
           titulo: 'Como cadastrar',
           passos: [
-            'Vá em **Configurações**, **Usuários** e clique no **+**.',
-            'Informe nome, login e senha.',
-            'Escolha o tipo de acesso e, se quiser, a porcentagem de comissão.',
-            'Clique em **Salvar**.'
-          ]
+            'Vá em **Config**, **Usuários** e clique no **+**.',
+            'Informe **Nome**, **Login**, **Senha** e **Confirmar senha**.',
+            'Se o funcionário ganha comissão, informe a porcentagem em **Comissão de venda**.',
+            'Escolha a **Função** e salve no **✓**, no canto de cima.'
+          ],
+          imagem: { src: '58-config-usuario-novo', alt: 'Cadastro de usuário do PDV+ com as funções' }
         }
       ],
       avisos: [
-        { tipo: 'dica', texto: 'Para quem fica no balcão, use o acesso **Caixa**: assim a pessoa não mexe nas configurações.' }
+        { tipo: 'dica', texto: 'Para quem fica no balcão, use a função **Caixa**: assim a pessoa não mexe nas configurações.' }
       ]
     },
     {
@@ -362,17 +415,22 @@ window.FS_AJUDA = {
         {
           titulo: 'Ligar a impressora',
           passos: [
-            'Vá em **Configurações** e depois em **Impressora**.',
-            'Escolha o modelo da sua impressora térmica.',
-            'Faça um **teste de impressão** para conferir.'
-          ]
+            'Vá em **Config** e depois em **Impressora**.',
+            'Ligue **Habilitar impressão** e escolha **Impressão via USB** ou **Impressão via rede**.',
+            'Escolha o **Tamanho bobina** do seu papel. Se a letra sair pequena, marque **Aumentar fonte da impressão**.',
+            'Se tiver gaveta de dinheiro ligada na impressora, ligue **Habilitar gaveta de dinheiro**.',
+            'Salve no **✓** e faça uma venda para conferir.'
+          ],
+          imagem: { src: '54-config-impressora', alt: 'Configuração da impressora no PDV+' }
         },
         {
           titulo: 'Imprimir sozinho a cada venda',
           passos: [
-            'Vá em **Configurações** e depois em **Impressão automática**.',
-            'Ligue a impressão automática ao finalizar a venda.'
-          ]
+            'Vá em **Config** e depois em **Comprovantes**.',
+            'Marque o que deve sair impresso sozinho: venda, NFC-e, fechamento de caixa, pedido de atendimento e os outros.',
+            'Salve no **✓**.'
+          ],
+          imagem: { src: '55-config-comprovantes', alt: 'Comprovantes impressos automaticamente no PDV+' }
         }
       ],
       avisos: [
@@ -389,14 +447,17 @@ window.FS_AJUDA = {
         {
           titulo: 'Como cadastrar',
           passos: [
-            'Vá em **Configurações** e depois em **Chave Pix**.',
-            'Informe a chave (CPF, CNPJ, e-mail ou telefone).',
-            'Salve.',
-            'Na próxima venda no Pix, o QR Code é gerado sozinho.'
-          ]
+            'Vá em **Config** e depois em **Pix**.',
+            'Em **QR Code Pix**, ligue o **Caixa** (e o **Catálogo Online**, se usar).',
+            'Escolha o **Tipo de chave** e informe a **Chave pix**.',
+            'Preencha o **Nome do beneficiário** e a **Cidade do beneficiário**.',
+            'Salve no **✓**. Na próxima venda no Pix, o QR Code aparece sozinho.'
+          ],
+          imagem: { src: '57-config-pix', alt: 'Configuração do Pix no PDV+' }
         }
       ],
       avisos: [
+        { tipo: 'atencao', texto: 'O sistema mostra o QR Code, mas não confirma o pagamento. Confira o recebimento no **app do seu banco**.' },
         { tipo: 'dica', texto: 'Use a chave Pix do **CNPJ da empresa** para o dinheiro cair na conta da empresa.' }
       ]
     },
@@ -437,13 +498,13 @@ window.FS_AJUDA = {
     },
     {
       pergunta: 'Como uso o sistema em mais de um aparelho?',
-      resposta: 'Ligue a nuvem: **Configurações**, **Sincronização** e ative o banco de dados em nuvem. Todos os aparelhos passam a usar os mesmos dados.',
+      resposta: 'Ligue a nuvem: **Config**, **Sincronização**, **Habilitar** e ambiente **Nuvem**. Todos os aparelhos passam a usar os mesmos dados.',
       aula: 'ativar-conta',
       termos: 'nuvem sincronizar sincronizacao celular tablet computador dois aparelhos online painel'
     },
     {
       pergunta: 'As vendas não aparecem no painel online',
-      resposta: 'O painel online só recebe as vendas com a nuvem ligada. Confira em **Configurações**, **Sincronização**. Se já estiver ligada, chame o suporte.',
+      resposta: 'O painel online só recebe as vendas com a nuvem ligada. Confira em **Config**, **Sincronização**: tem que aparecer **Sincronizado**. Se já estiver ligada, chame o suporte.',
       aula: 'ativar-conta',
       termos: 'painel online relatorio nao aparece sincronizacao nuvem'
     },
@@ -455,13 +516,13 @@ window.FS_AJUDA = {
     },
     {
       pergunta: 'Como cadastro um produto?',
-      resposta: 'Em **Produtos**, clique no **+** e preencha nome, grupo, unidade, preços e dados fiscais. A foto é opcional.',
+      resposta: 'Em **Produtos**, clique no **+** e preencha descrição, unidade, grupo, subgrupo e preços. Salve no **✓**. A foto é opcional.',
       aula: 'cadastrar-produto',
       termos: 'cadastro item mercadoria novo produto ncm codigo barras'
     },
     {
       pergunta: 'Dá para copiar um produto parecido?',
-      resposta: 'Sim, use a opção de **duplicar** o produto. Dados fiscais, preço e foto vêm junto; você só troca o que muda.',
+      resposta: 'Sim, abra o produto e use o ícone de **duplicar**, no canto de cima. Preço, grupo e foto vêm junto; você só troca o que muda.',
       aula: 'cadastrar-produto',
       termos: 'duplicar copiar clonar produto igual'
     },
@@ -479,7 +540,7 @@ window.FS_AJUDA = {
     },
     {
       pergunta: 'Como faço uma venda?',
-      resposta: 'No Caixa, adicione os produtos, clique em **Pagamento** (ou **F9**), escolha a forma e clique em **Finalizar negociação** (ou **Enter**).',
+      resposta: 'No Caixa, adicione os produtos, clique em **F9 - Pagamento**, escolha a forma e clique em **Finalizar** (ou aperte **Enter**).',
       aula: 'fazer-venda',
       termos: 'vender venda finalizar pagamento atalho f9'
     },
@@ -491,7 +552,7 @@ window.FS_AJUDA = {
     },
     {
       pergunta: 'Como recebo no Pix?',
-      resposta: 'Cadastre a chave Pix em **Configurações**, **Chave Pix**. Na venda, escolha **Pix** e o QR Code aparece sozinho.',
+      resposta: 'Cadastre a chave em **Config**, **Pix**, e ligue o QR Code no **Caixa**. Na venda, escolha **Pix** e o QR Code aparece sozinho. A confirmação do pagamento é no app do seu banco.',
       aula: 'pix',
       termos: 'pix qr code qrcode chave receber'
     },
@@ -503,63 +564,63 @@ window.FS_AJUDA = {
     },
     {
       pergunta: 'Como ligo mesas e comandas?',
-      resposta: 'Em **Configurações**, **Mesas e comandas**, clique em **Habilitar mesas e comandas** e configure os números.',
+      resposta: 'Em **Config**, **Mesas e comandas**, ligue **Habilitar**, escolha Mesas ou Comandas e configure os números.',
       aula: 'configurar-mesas',
       termos: 'mesa mesas comanda comandas restaurante bar habilitar'
     },
     {
       pergunta: 'Como cobro a taxa de serviço (10%)?',
-      resposta: 'Em **Mesas e comandas**, **Configurar taxas de serviço**, clique no **+**, escolha porcentagem ou valor fixo e se é obrigatória.',
+      resposta: 'Em **Mesas e comandas**, **Configurar taxas de serviço**, clique no **+**, escolha **Percentual** ou **Valor monetário** e se é obrigatória.',
       aula: 'configurar-mesas',
       termos: 'taxa servico 10 dez por cento garcom gorjeta'
     },
     {
       pergunta: 'Não acho a comanda na tela',
-      resposta: 'As comandas não ficam todas na tela, como as mesas. Busque pelo número no campo **Identificador**.',
+      resposta: 'As comandas não ficam todas na tela, como as mesas. Em **Comandas**, digite o número no campo **Identificador** e aperte **Enter**.',
       aula: 'atender-mesas',
       termos: 'comanda sumiu nao aparece achar buscar numero identificador'
     },
     {
       pergunta: 'Como coloco adicionais no lanche?',
-      resposta: 'Use os **complementos**: no cadastro do produto, abra **Complementos do subgrupo** e adicione cada opção com o preço.',
+      resposta: 'Use os **complementos**: no cadastro do produto, escolha o subgrupo, abra **Complementos do subgrupo** e adicione cada opção com o preço.',
       aula: 'complementos',
       termos: 'adicional adicionais extra bacon queijo complemento opcional observacao'
     },
     {
       pergunta: 'Como faço pizza meio a meio?',
-      resposta: 'Cadastre a pizza como **multissabor**: aba **Multissabor**, **Habilitar**, defina o limite de sabores e o cálculo do preço.',
+      resposta: 'Cadastre a pizza como **multissabor**: no cadastro do produto, abra **Multissabor**, ligue **Habilitar**, defina o limite de sabores e o cálculo do preço.',
       aula: 'multissabor',
       termos: 'pizza meio a meio sabores sabor acai multissabor metade'
     },
     {
       pergunta: 'Como dou entrada de mercadoria no estoque?',
-      resposta: 'Em **Produtos**, **Entrada manual**, escolha o produto e informe a quantidade que chegou.',
+      resposta: 'Na tela inicial, **Estoque**, **Entrada manual**. Busque o produto, informe o preço de custo e a quantidade que chegou.',
       aula: 'estoque',
       termos: 'estoque entrada mercadoria compra chegou repor'
     },
     {
       pergunta: 'Como ajusto o estoque?',
-      resposta: 'Em **Produtos**, **Balanço de estoque**, corrija as quantidades conforme a sua contagem e salve.',
+      resposta: 'Na tela inicial, **Estoque**, **Balanço de estoque** e **+**. Informe a quantidade contada de cada produto e clique em **Continuar**.',
       aula: 'estoque',
       termos: 'balanco inventario contagem ajustar corrigir estoque errado'
     },
     {
       pergunta: 'Como cadastro um funcionário?',
-      resposta: 'Em **Configurações**, **Usuários**, clique no **+**, informe nome, login e senha e escolha o tipo de acesso.',
+      resposta: 'Em **Config**, **Usuários**, clique no **+**, informe nome, login e senha e escolha a função: Administrador, Supervisor, Gerente, Caixa ou Atendente.',
       aula: 'usuarios',
-      termos: 'funcionario usuario senha login acesso permissao garcom caixa comissao'
+      termos: 'funcionario usuario senha login acesso permissao funcao garcom caixa gerente supervisor comissao'
     },
     {
       pergunta: 'A impressora não imprime',
-      resposta: 'Confira se a impressora está ligada, com papel e conectada. Depois vá em **Configurações**, **Impressora**, confira o modelo e faça um **teste de impressão**. Se não imprimir, chame o suporte.',
+      resposta: 'Confira se a impressora está ligada, com papel e conectada. Depois vá em **Config**, **Impressora**, confira se **Habilitar impressão** está ligado e se a conexão (USB ou rede) está certa. Se não imprimir, chame o suporte.',
       aula: 'impressora',
       termos: 'impressora nao imprime cupom comprovante papel termica impressao'
     },
     {
       pergunta: 'Como faço imprimir sozinho a cada venda?',
-      resposta: 'Em **Configurações**, **Impressão automática**, ligue a impressão ao finalizar a venda.',
+      resposta: 'Em **Config**, **Comprovantes**, marque o que deve sair impresso sozinho (venda, NFC-e, fechamento de caixa e outros).',
       aula: 'impressora',
-      termos: 'impressao automatica imprimir sozinho sempre'
+      termos: 'impressao automatica imprimir sozinho sempre comprovante cupom'
     },
     {
       pergunta: 'Como peço o CPF na nota?',

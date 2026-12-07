@@ -49,6 +49,8 @@
     lista.querySelector('summary').textContent = 'Todas as aulas (' + n + ' de ' + aulas.length + ')';
   }
 
+  var PRINTS = '/assets/treinamento/pdvmais/';
+
   function desenharAula(id) {
     var i = indice(id), a = aulas[i];
     var html = '<span class="tr-aula-mod">' + U.esc(modulos[a.modulo].titulo) + '</span>' +
@@ -62,7 +64,10 @@
 
     a.blocos.forEach(function (b) {
       html += '<section class="tr-bloco"><h3>' + U.esc(b.titulo) + '</h3><ol class="tr-passos">' +
-        b.passos.map(function (p) { return '<li><span>' + U.md(p) + '</span></li>'; }).join('') + '</ol></section>';
+        b.passos.map(function (p) { return '<li><span>' + U.md(p) + '</span></li>'; }).join('') + '</ol>' +
+        (b.imagem ? '<figure class="tr-print"><a href="' + PRINTS + b.imagem.src + '.webp" target="_blank" rel="noopener">' +
+          '<img src="' + PRINTS + b.imagem.src + '.webp" alt="' + U.esc(b.imagem.alt) + '" width="1200" height="628" loading="lazy" decoding="async"></a>' +
+          '<figcaption>' + U.esc(b.imagem.alt) + '</figcaption></figure>' : '') + '</section>';
     });
 
     if (a.avisos && a.avisos.length) html += '<div class="tr-avisos">' + a.avisos.map(U.aviso).join('') + '</div>';
