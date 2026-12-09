@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel admin | Fantoni Software</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/fantoni-perfil.svg" />
+  <meta name="theme-color" content="#2A1B5E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/ajuda.css?v=1" />
+  <link rel="stylesheet" href="/assets/css/admin.css?v=1" />
+</head>
+<body>
+  <header class="aj-nav">
+    <div class="aj-nav-inner">
+      <a href="/" class="aj-logo" aria-label="Fantoni Software, início">
+        <img src="/assets/brand/fantoni-logo-fundo-escuro.svg" alt="Fantoni" width="112" height="28" />
+        <span>admin</span>
+      </a>
+      <ul class="aj-links">
+        <li><a href="/treinamento">Ver treinamento</a></li>
+        <li><a href="/suporte">Ver suporte</a></li>
+      </ul>
+      <button type="button" class="aj-btn aj-btn-contorno aj-btn-sm" id="ad-sair">Sair</button>
+    </div>
+  </header>
+
+  <main class="ad-main" id="ad-main" hidden>
+    <div class="ad-topo">
+      <div>
+        <h1>Clientes e permissões</h1>
+        <p>Crie o acesso de cada cliente e escolha quais aulas ele pode ver.</p>
+      </div>
+      <button type="button" class="aj-btn aj-btn-verde" id="ad-novo">+ Novo cliente</button>
+    </div>
+
+    <label class="ad-busca"><span class="sr-only">Buscar cliente</span>
+      <input id="ad-q" type="search" placeholder="Buscar por nome ou login" autocomplete="off" />
+    </label>
+    <p class="ad-status" id="ad-status" aria-live="polite"></p>
+    <div class="ad-lista" id="ad-lista"></div>
+  </main>
+
+  <p class="ad-carregando" id="ad-carregando">Conferindo o seu acesso…</p>
+
+  <!-- Formulário de cliente (novo / editar) -->
+  <div class="ad-fundo" id="ad-fundo" hidden>
+    <form class="ad-modal" id="ad-form" role="dialog" aria-modal="true" aria-labelledby="ad-form-titulo" novalidate>
+      <div class="ad-modal-topo">
+        <h2 id="ad-form-titulo">Novo cliente</h2>
+        <button type="button" class="ad-x" id="ad-fechar" aria-label="Fechar">×</button>
+      </div>
+      <div class="ad-modal-corpo">
+        <div class="ad-grid2">
+          <label class="ad-campo"><span>Nome do cliente</span><input id="f-nome" type="text" maxlength="120" placeholder="Ex.: Padaria Aurora" required></label>
+          <label class="ad-campo"><span>Login</span><input id="f-login" type="text" maxlength="60" autocapitalize="none" spellcheck="false" placeholder="Ex.: padaria.aurora" required></label>
+        </div>
+        <div class="ad-campo">
+          <span id="f-senha-rotulo">Senha</span>
+          <div class="ad-senha">
+            <input id="f-senha" type="text" maxlength="100" autocomplete="off" aria-labelledby="f-senha-rotulo">
+            <button type="button" class="aj-btn aj-btn-contorno aj-btn-sm" id="f-gerar">Gerar senha</button>
+          </div>
+          <small id="f-senha-dica">Mínimo de 6 caracteres. Você passa o login e a senha para o cliente.</small>
+        </div>
+        <label class="ad-campo"><span>Observações (só você vê)</span><input id="f-obs" type="text" maxlength="500" placeholder="Ex.: restaurante, sem delivery"></label>
+
+        <div class="ad-perm-topo">
+          <h3>O que este cliente pode ver</h3>
+          <div class="ad-perm-acoes">
+            <label class="ad-copiar" id="f-copiar-box"><span>Copiar de</span><select id="f-copiar"></select></label>
+            <button type="button" class="ad-link" id="f-todas">Liberar tudo</button>
+            <button type="button" class="ad-link" id="f-nenhuma">Tirar tudo</button>
+          </div>
+        </div>
+        <div id="f-perm"></div>
+
+        <label class="ad-ativo" id="f-ativo-box"><input type="checkbox" id="f-ativo" checked><span><b>Acesso ativo</b> (desmarque para bloquear o login sem apagar o cliente)</span></label>
+        <p class="ad-erro" id="f-erro" role="alert"></p>
+      </div>
+      <div class="ad-modal-rodape">
+        <button type="button" class="ad-perigo" id="f-excluir" hidden>Excluir cliente</button>
+        <span class="ad-esp"></span>
+        <button type="button" class="aj-btn aj-btn-contorno" id="f-cancelar">Cancelar</button>
+        <button type="submit" class="aj-btn aj-btn-verde" id="f-salvar">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Resumo do acesso criado -->
+  <div class="ad-fundo" id="ad-resumo-fundo" hidden>
+    <div class="ad-modal ad-modal-peq" role="dialog" aria-modal="true" aria-labelledby="ad-resumo-titulo">
+      <div class="ad-modal-corpo">
+        <h2 id="ad-resumo-titulo">Acesso criado</h2>
+        <p>Envie estes dados para o cliente. A senha não aparece de novo depois que você fechar.</p>
+        <pre class="ad-resumo" id="ad-resumo"></pre>
+        <div class="ad-modal-rodape ad-sem-borda">
+          <span class="ad-esp"></span>
+          <button type="button" class="aj-btn aj-btn-contorno" id="ad-copiar-resumo">Copiar</button>
+          <button type="button" class="aj-btn aj-btn-verde" id="ad-resumo-ok">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/ajuda-conteudo.js?v=2"></script>
+  <script src="/assets/js/ajuda-comum.js?v=1"></script>
+  <script src="/assets/js/admin.js?v=1"></script>
+</body>
+</html>

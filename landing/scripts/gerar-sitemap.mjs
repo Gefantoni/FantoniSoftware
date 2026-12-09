@@ -14,8 +14,7 @@ const PAGINAS = [
   { arquivo: 'index.html',        url: '/',             priority: '1.0', changefreq: 'weekly'  },
   { arquivo: 'pdv-offline.html',  url: '/pdv-offline',  priority: '0.8', changefreq: 'monthly' },
   { arquivo: 'certificados.html', url: '/certificados', priority: '0.8', changefreq: 'monthly' },
-  { arquivo: 'treinamento.html',  url: '/treinamento',  priority: '0.6', changefreq: 'monthly' },
-  { arquivo: 'suporte.html',      url: '/suporte',      priority: '0.6', changefreq: 'monthly' },
+  // treinamento e suporte são área do cliente (login): ficam fora do sitemap.
   { arquivo: 'downloads.html',    url: '/downloads',    priority: '0.5', changefreq: 'monthly' },
   { arquivo: 'precos.html',       url: '/precos',       priority: '0.9', changefreq: 'monthly' },
   { arquivo: 'sistema-pdv/bar-restaurante.html', url: '/sistema-pdv/bar-restaurante', priority: '0.9', changefreq: 'monthly' },
