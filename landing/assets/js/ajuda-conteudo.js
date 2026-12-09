@@ -19,7 +19,8 @@ window.FS_AJUDA = {
     { id: 'caixa', titulo: 'Caixa e vendas' },
     { id: 'restaurante', titulo: 'Mesas e comandas' },
     { id: 'produtos', titulo: 'Produtos e estoque' },
-    { id: 'config', titulo: 'Configurações' }
+    { id: 'config', titulo: 'Configurações' },
+    { id: 'gestao', titulo: 'Clientes e relatórios' }
   ],
 
   aulas: [
@@ -112,6 +113,17 @@ window.FS_AJUDA = {
       ]
     },
     {
+      id: 'video-caixa',
+      modulo: 'caixa',
+      titulo: 'Módulo Caixa em vídeo',
+      resumo: 'Tutorial completo do módulo Caixa do PDV+.',
+      video: { id: 'tkfz18HZEB0' },
+      blocos: [],
+      avisos: [
+        { tipo: 'dica', texto: 'Assista ao vídeo com o sistema aberto e acompanhe cada passo na sua tela.' }
+      ]
+    },
+    {
       id: 'abrir-fechar-caixa',
       modulo: 'caixa',
       titulo: 'Abrir e fechar o caixa',
@@ -195,6 +207,17 @@ window.FS_AJUDA = {
       ]
     },
     {
+      id: 'video-mesas',
+      modulo: 'restaurante',
+      titulo: 'Módulo Mesas e comandas em vídeo',
+      resumo: 'Tutorial completo do módulo de comandas e mesas.',
+      video: { id: 'bF5HNgGPdx4' },
+      blocos: [],
+      avisos: [
+        { tipo: 'dica', texto: 'Assista ao vídeo com o sistema aberto e acompanhe cada passo na sua tela.' }
+      ]
+    },
+    {
       id: 'configurar-mesas',
       modulo: 'restaurante',
       titulo: 'Configurar mesas e comandas',
@@ -275,6 +298,17 @@ window.FS_AJUDA = {
       ]
     },
     {
+      id: 'video-produtos',
+      modulo: 'produtos',
+      titulo: 'Módulo Produtos em vídeo',
+      resumo: 'Cadastro, edição e exclusão de produtos.',
+      video: { id: 'CGaHPJpgCg4' },
+      blocos: [],
+      avisos: [
+        { tipo: 'dica', texto: 'Assista ao vídeo com o sistema aberto e acompanhe cada passo na sua tela.' }
+      ]
+    },
+    {
       id: 'complementos',
       modulo: 'produtos',
       titulo: 'Produtos com complementos',
@@ -333,6 +367,17 @@ window.FS_AJUDA = {
       ]
     },
     {
+      id: 'video-estoque',
+      modulo: 'produtos',
+      titulo: 'Módulo Estoque em vídeo',
+      resumo: 'Tutorial completo do módulo Estoque do PDV+.',
+      video: { id: 'V2LEDmbGjxU' },
+      blocos: [],
+      avisos: [
+        { tipo: 'dica', texto: 'Assista ao vídeo com o sistema aberto e acompanhe cada passo na sua tela.' }
+      ]
+    },
+    {
       id: 'estoque',
       modulo: 'produtos',
       titulo: 'Estoque: balanço e entrada',
@@ -371,6 +416,17 @@ window.FS_AJUDA = {
       avisos: [
         { tipo: 'dica', texto: 'O estoque baixa sozinho a cada venda finalizada.' },
         { tipo: 'info', texto: 'Em **Estoque** também ficam as **Notas fiscais** de compra e a **Devolução para fornecedor**.' }
+      ]
+    },
+    {
+      id: 'video-config',
+      modulo: 'config',
+      titulo: 'Módulo Configurações em vídeo',
+      resumo: 'Tutorial completo do módulo de Configurações.',
+      video: { id: 'qs1wGdq7ZDQ' },
+      blocos: [],
+      avisos: [
+        { tipo: 'dica', texto: 'Assista ao vídeo com o sistema aberto e acompanhe cada passo na sua tela.' }
       ]
     },
     {
@@ -480,6 +536,28 @@ window.FS_AJUDA = {
       ],
       avisos: [
         { tipo: 'dica', texto: 'Com o CPF na nota, o cliente participa dos programas de nota premiada do estado.' }
+      ]
+    },
+    {
+      id: 'video-clientes',
+      modulo: 'gestao',
+      titulo: 'Módulo Clientes em vídeo',
+      resumo: 'Cadastro e consulta de clientes no PDV+.',
+      video: { id: 'v8i_h-TR-7w' },
+      blocos: [],
+      avisos: [
+        { tipo: 'dica', texto: 'Assista ao vídeo com o sistema aberto e acompanhe cada passo na sua tela.' }
+      ]
+    },
+    {
+      id: 'video-relatorios',
+      modulo: 'gestao',
+      titulo: 'Módulo Relatórios em vídeo',
+      resumo: 'Como consultar os relatórios do PDV+.',
+      video: { id: 'F55d-txZ-Bs' },
+      blocos: [],
+      avisos: [
+        { tipo: 'dica', texto: 'Assista ao vídeo com o sistema aberto e acompanhe cada passo na sua tela.' }
       ]
     }
   ],
